@@ -1,0 +1,76 @@
+:root {
+    --primary-color: #DC0A2D;
+    --white: #FFFFFF;
+    --gray-100: #F7F7F7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--gray-100);
+}
+
+.header {
+    background-color: var(--primary-color);
+    padding: 1rem;
+    color: var(--white);
+}
+
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-container {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 2rem;
+    border: none;
+}
+
+.search-button {
+    background: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.pokemon-card {
+    background: var(--white);
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pokemon-number {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.pokemon-name {
+    text-transform: capitalize;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+}
