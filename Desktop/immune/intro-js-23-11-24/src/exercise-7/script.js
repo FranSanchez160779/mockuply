@@ -1,30 +1,34 @@
-// Pedir una URL al usuario
-const urlInput = prompt("Introduce una URL completa (por ejemplo, https://github.com):");
+// Obtener elementos del DOM
+const urlInput = document.getElementById('urlInput');
+const resultDiv = document.getElementById('result');
 
-// Validar que el usuario ingresó algo
-if (urlInput) {
+// Función para verificar la URL
+function checkUrl() {
+    const url = urlInput.value.trim(); // Obtener la URL y quitar espacios al principio y al final
+
     try {
-        // Extraer el dominio de la URL
-        const domain = new URL(urlInput).hostname;
+        // Crear un objeto URL para analizar la URL ingresada
+        const parsedUrl = new URL(url);
 
-        // Determinar si el dominio pertenece a GitHub
-        const isGithub = domain.includes("github.com");
-
-        // Mostrar el resultado en la página
-        const outputDiv = document.getElementById("output");
-        outputDiv.innerHTML = `
-            <p>El dominio de la URL es: <strong>${domain}</strong></p>
-            <p>${isGithub ? "Este dominio pertenece a GitHub." : "Este dominio no pertenece a GitHub."}</p>
-        `;
+        // Verificar si el hostname es 'github.com' (dominio principal)
+        if (parsedUrl.hostname === 'github.com') {
+            resultDiv.textContent = 'Es el dominio principal de GitHub.';
+        } 
+        // Verificar si el hostname contiene 'github.com' pero no es exactamente 'github.com' (subdominio)
+        else if (parsedUrl.hostname.endsWith('.github.com') && parsedUrl.hostname !== 'github.com') {
+            resultDiv.textContent = 'Es un subdominio de github.com.';
+        } 
+        // Verificar si el hostname termina con 'github.es' (GitHub Pages)
+        else if (parsedUrl.hostname.endsWith('github.es')) {
+            resultDiv.textContent = 'Es un dominio de GitHub (páginas de usuario).';
+        } 
+        else {
+            resultDiv.textContent = 'No es un dominio de GitHub.';
+        }
     } catch (error) {
-        // Si ocurre un error (por ejemplo, la URL es inválida)
-        document.getElementById("output").innerHTML = `
-            <p>Error: La URL introducida no es válida.</p>
-        `;
+        resultDiv.textContent = 'La URL ingresada no es válida.';
     }
-} else {
-    // Si el usuario no introduce nada
-    document.getElementById("output").innerHTML = `
-        <p>No se ha introducido ninguna URL.</p>
-    `;
 }
+
+// Asignar evento al botón para verificar la URL cuando el usuario haga clic
+document.getElementById('checkUrl').addEventListener('click', checkUrl);

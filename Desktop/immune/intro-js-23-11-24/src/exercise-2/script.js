@@ -1,5 +1,5 @@
 // Solicitar al usuario la temperatura en Centígrados
-const celsius = parseFloat(prompt("Introduce los grados Centígrados:"));
+const celsius = parseFloat(prompt("Introduce los grados Celsius:"));
 
 // Calcular la temperatura en Fahrenheit
 const fahrenheit = (celsius * 9 / 5) + 32;
